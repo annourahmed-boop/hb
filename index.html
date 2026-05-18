@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadal QR Code</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f0f0f0;
+        }
+        img {
+            max-width: 300px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+        #qrcode {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #ff4500;
+            color: white;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #e03e00;
+        }
+    </style>
+</head>
+<body>
+    <h1>Image de Rafael Nadal et QR Code</h1>
+    <!-- L'image de Nadal -->
+    <img id="nadalImage" src="https://upload.wikimedia.org/wikipedia/commons/8/81/Rafael_Nadal_2021.jpg" alt="Rafael Nadal">
+
+    <br>
+    <!-- Bouton pour générer le QR code -->
+    <button onclick="generateQRCode()">Générer QR Code</button>
+
+    <!-- Zone pour afficher le QR code -->
+    <div id="qrcode"></div>
+
+    <!-- Bibliothèque QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        function generateQRCode() {
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = ""; // vider avant de générer
+            const imageUrl = document.getElementById('nadalImage').src;
+
+            // Générer le QR code
+            new QRCode(qrContainer, {
+                text: imageUrl,
+                width: 200,
+                height: 200
+            });
+        }
+    </script>
+</body>
+</html>
